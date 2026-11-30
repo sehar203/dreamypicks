@@ -240,10 +240,11 @@ function renderPosts(search = "") {
   if (!container) return;
 
   const filtered = posts.filter(post =>
-    `${post.title} ${post.description} ${post.category} ${post.author}`
-      .toLowerCase()
-      .includes(search.toLowerCase())
-  );
+  (!showingMyPosts || post.uid === currentUser?.uid) &&
+  `${post.title} ${post.description} ${post.category} ${post.author}`
+    .toLowerCase()
+    .includes(search.toLowerCase())
+);
 
   if (!filtered.length) {
     container.innerHTML = `
