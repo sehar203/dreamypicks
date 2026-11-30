@@ -191,79 +191,90 @@ $("logoutButton")?.addEventListener("click", async () => {
     })[char]);
   }
 
-  // POSTS STORAGE
-  const STORAGE_KEY = "dreamyPicksPosts";
+  // FIRESTORE POSTS
 
-  let posts = [];
+let posts = [];
+
+async function loadPosts() {
+  const container = $("postsContainer");
+
+  if (container) {
+    container.innerHTML = "<p>Loading posts...</p>";
+  }
 
   try {
-    posts = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-    if (!Array.isArray(posts)) posts = [];
-  } catch {
-    posts = [];
-  }
-
-  function savePosts() {
-    try {
-      localStorage.setItem(
-        STORAGE_KEY,
-        JSON.stringify(posts)
-      );
-    } catch {
-      notify("Storage full. Try a smaller image.");
-    }
-  }
-
-  function renderPosts(search = "") {
-    const container = $("postsContainer");
-    if (!container) return;
-
-    const filtered = posts.filter(post =>
-      `${post.title} ${post.description} ${post.category} ${post.author}`
-        .toLowerCase()
-        .includes(search.toLowerCase())
+    const postsQuery = query(
+      collection(db, "posts"),
+      orderBy("createdAt", "desc")
     );
 
-    if (!filtered.length) {
-      container.innerHTML = `
-        <div class="empty-posts">
-          <span>✧</span>
-          <h3>No posts found.</h3>
-          <p>Share something creative with the community!</p>
-        </div>
-      `;
-      return;
-    }
+    const snapshot = await getDocs(postsQuery);
 
-    container.innerHTML = filtered.map(post => `
-      <article class="post-card">
+    posts = snapshot.docs.map(document => {
+      const data = document.data();
 
-        ${
-          post.image
-            ? `<img src="${post.image}" alt="Post image">`
-            : ""
-        }
+      return {
+        id: document.id,
+        title: data.title || "",
+        description: data.description || "",
+        category: data.category || "Creative",
+        author: data.author || "Creator",
+        uid: data.uid || "",
+        image: data.image || "",
+        date: data.createdAt
+          ? data.createdAt.toDate().toLocaleDateString()
+          : ""
+      };
+    });
 
-        <div class="post-card-content">
+    renderPosts($("searchPosts")?.value || "");
 
-          <p class="category">
-            ${escapeHTML(post.category || "CREATIVE")}
-          </p>
+  } catch (error) {
+    console.error("Posts loading error:", error);
+    notify("Could not load posts. Please try again.");
+  }
+}
 
-          <h3>${escapeHTML(post.title)}</h3>
+function renderPosts(search = "") {
+  const container = $("postsContainer");
+  if (!container) return;
 
-          <p>${escapeHTML(post.description)}</p>
+  const filtered = posts.filter(post =>
+    `${post.title} ${post.description} ${post.category} ${post.author}`
+      .toLowerCase()
+      .includes(search.toLowerCase())
+  );
 
-          <p>By ${escapeHTML(post.author)}</p>
-
-          <p>${escapeHTML(post.date)}</p>
-
-        </div>
-      </article>
-    `).join("");
+  if (!filtered.length) {
+    container.innerHTML = `
+      <div class="empty-posts">
+        <span>✧</span>
+        <h3>No posts found.</h3>
+        <p>Share something creative with the community!</p>
+      </div>
+    `;
+    return;
   }
 
-  renderPosts();
+  container.innerHTML = filtered.map(post => `
+    <article class="post-card">
+      ${
+        post.image
+          ? `<img src="${post.image}" alt="Post image">`
+          : ""
+      }
+      <div class="post-card-content">
+        <p class="category">${escapeHTML(post.category)}</p>
+        <h3>${escapeHTML(post.title)}</h3>
+        <p>${escapeHTML(post.description)}</p>
+        <p>By ${escapeHTML(post.author)}</p>
+        <p>${escapeHTML(post.date)}</p>
+      </div>
+    </article>
+  `).join("");
+}
+
+loadPosts();
 
   // SHOW POST FORM
   $("showPostForm")?.addEventListener("click", () => {
