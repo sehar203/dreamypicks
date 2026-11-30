@@ -169,17 +169,16 @@ $("loginForm")?.addEventListener("submit", async (event) => {
     openModal("profileModal");
   });
 
-  // LOGOUT
-  $("logoutButton")?.addEventListener("click", () => {
-    currentUser = null;
-
-    sessionStorage.removeItem("dreamyDemoUser");
-
-    updateUserInterface();
+  // FIREBASE LOGOUT
+$("logoutButton")?.addEventListener("click", async () => {
+  try {
+    await signOut(auth);
     closeModal("profileModal");
-
-    notify("You have logged out.");
-  });
+    notify("You have logged out successfully!");
+  } catch (error) {
+    notify(error.message);
+  }
+});
 
   // HTML SAFETY
   function escapeHTML(value) {
