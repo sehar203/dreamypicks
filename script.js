@@ -434,7 +434,7 @@ import {
   getAuth,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
-  signOut
+  signOut,
   onAuthStateChanged,
 updateProfile
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
