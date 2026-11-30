@@ -427,3 +427,37 @@ document.addEventListener("DOMContentLoaded", () => {
   console.log("Dreamy Picks JavaScript loaded successfully.");
 
 });
+// Firebase connection
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  getDocs,
+  query,
+  orderBy
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCINb6xl7LqAUqqZ-GFyeqHxoTDLUKtC0M",
+  authDomain: "dreamy-picks-4eca2.firebaseapp.com",
+  projectId: "dreamy-picks-4eca2",
+  storageBucket: "dreamy-picks-4eca2.firebasestorage.app",
+  messagingSenderId: "813921260852",
+  appId: "1:813921260852:web:80c47f5e22d3c04692c161",
+  measurementId: "G-P2CWKHJPE3"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+console.log("Dreamy Picks Firebase connected!");
