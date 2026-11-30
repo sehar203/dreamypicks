@@ -288,68 +288,47 @@ loadPosts();
     $("postForm")?.classList.toggle("active");
   });
 
-  // CREATE POST
-  $("createPostForm")?.addEventListener("submit", event => {
-    event.preventDefault();
+  // CREATE POST - FIRESTORE
 
-    if (!currentUser) {
-      notify("Please log in first.");
-      return;
-    }
+$("createPostForm")?.addEventListener("submit", async (event) => {
+  event.preventDefault();
 
-    const title = $("postTitle").value.trim();
-    const description = $("postDescription").value.trim();
-    const category = $("postCategory").value.trim();
-    const imageFile = $("postImage").files[0];
+  if (!currentUser) {
+    notify("Please log in first.");
+    return;
+  }
 
-    if (!title || !description) {
-      notify("Please add a title and description.");
-      return;
-    }
+  const title = $("postTitle").value.trim();
+  const description = $("postDescription").value.trim();
+  const category = $("postCategory").value.trim();
 
-    if (imageFile && !imageFile.type.startsWith("image/")) {
-      notify("Please select a valid image.");
-      return;
-    }
+  if (!title || !description) {
+    notify("Please add a title and description.");
+    return;
+  }
 
-    if (imageFile && imageFile.size > 1024 * 1024) {
-      notify("Please select an image under 1 MB.");
-      return;
-    }
+  try {
+    await addDoc(collection(db, "posts"), {
+      uid: currentUser.uid,
+      title,
+      description,
+      category: category || "Creative",
+      author: currentUser.name,
+      image: "",
+      createdAt: serverTimestamp()
+    });
 
-    function publishPost(image = "") {
+    $("createPostForm").reset();
+    $("postForm").classList.remove("active");
 
-      const post = {
-        id: Date.now(),
-        title,
-        description,
-        category: category || "Creative",
-        author: currentUser.name,
-        image,
-        date: new Date().toLocaleDateString()
-      };
+    await loadPosts();
+    notify("Your post was published online!");
 
-      posts.unshift(post);
-      savePosts();
-      renderPosts();
-
-      $("createPostForm").reset();
-      $("postForm").classList.remove("active");
-
-      notify("Your post was added!");
-    }
-
-    if (imageFile) {
-      const reader = new FileReader();
-
-      reader.onload = () => publishPost(reader.result);
-      reader.onerror = () => notify("Image could not be loaded.");
-
-      reader.readAsDataURL(imageFile);
-    } else {
-      publishPost();
-    }
-  });
+  } catch (error) {
+    console.error(error);
+    notify("Post could not be published.");
+  }
+});
 
   // SEARCH POSTS
   $("searchPosts")?.addEventListener("input", event => {
