@@ -1,0 +1,507 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Dreamy Picks | Creator Community</title>
+
+  <meta name="description" content="Discover creators, share inspiration, explore products and grow your creative community.">
+
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<!-- ANNOUNCEMENT -->
+<div class="announcement">
+  ✦ Welcome to Dreamy Picks — Discover. Create. Inspire. ✦
+</div>
+
+<!-- NAVBAR -->
+<header class="navbar">
+
+  <a href="#home" class="logo">
+    Dreamy<span>Picks.</span>
+  </a>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#discover">Discover</a>
+    <a href="#creators">Creators</a>
+    <a href="#about">About</a>
+  </nav>
+
+  <div class="nav-buttons">
+    <button id="loginOpen" class="login-btn">Log in</button>
+    <button id="signupOpen" class="primary-btn">Join Us ↗</button>
+  </div>
+
+  <button class="menu-toggle" id="menuToggle">☰</button>
+
+</header>
+
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home">Home</a>
+  <a href="#discover">Discover</a>
+  <a href="#creators">Creators</a>
+  <a href="#about">About</a>
+  <a href="#dashboard">Dashboard</a>
+</div>
+
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+
+  <div class="hero-content">
+
+    <span class="small-tag">✦ YOUR CREATIVE WORLD ✦</span>
+
+    <h1>
+      Discover Your
+      <span>Creative</span>
+      Universe.
+    </h1>
+
+    <p>
+      Explore inspiration, share your creativity,
+      connect with talented creators and build
+      your own digital journey with Dreamy Picks.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#discover" class="primary-btn">Explore Now ↗</a>
+      <a href="#about" class="outline-btn">Learn More</a>
+    </div>
+
+    <div class="hero-stats">
+      <div>
+        <h3>Creative</h3>
+        <p>Community</p>
+      </div>
+
+      <div>
+        <h3>Unlimited</h3>
+        <p>Inspiration</p>
+      </div>
+
+      <div>
+        <h3>Your</h3>
+        <p>Journey</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="hero-image">
+    <div class="image-card">
+      <span>✦ DREAM BIG ✦</span>
+      <h2>Create Your<br>Own Story.</h2>
+      <p>Inspire the world ♡</p>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- DISCOVERY -->
+<section class="section" id="discover">
+
+  <div class="section-heading">
+    <span>EXPLORE THE WORLD</span>
+    <h2>Discover <span>Inspiration</span></h2>
+    <p>Find ideas, creativity and beautiful inspiration.</p>
+  </div>
+
+  <div class="discovery-grid">
+
+    <div class="discovery-card">
+      <div class="card-icon">♡</div>
+      <h3>Fashion & Style</h3>
+      <p>Explore fashion inspiration and creative styles.</p>
+      <a href="#posts">Explore Now ↗</a>
+    </div>
+
+    <div class="discovery-card">
+      <div class="card-icon">✦</div>
+      <h3>Creative Ideas</h3>
+      <p>Discover fresh ideas and creative inspiration.</p>
+      <a href="#posts">Explore Now ↗</a>
+    </div>
+
+    <div class="discovery-card">
+      <div class="card-icon">✧</div>
+      <h3>Digital Creators</h3>
+      <p>Connect with people who love creating.</p>
+      <a href="#creators">Meet Creators ↗</a>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- CREATORS -->
+<section class="section creators-section" id="creators">
+
+  <div class="section-heading">
+    <span>OUR COMMUNITY</span>
+    <h2>Meet The <span>Creators</span></h2>
+    <p>A place where every creative idea matters.</p>
+  </div>
+
+  <div class="creator-grid">
+
+    <div class="creator-card">
+      <div class="creator-avatar">✿</div>
+      <h3>Creative Minds</h3>
+      <p>Share your imagination.</p>
+    </div>
+
+    <div class="creator-card">
+      <div class="creator-avatar">♡</div>
+      <h3>Dream Makers</h3>
+      <p>Turn ideas into content.</p>
+    </div>
+
+    <div class="creator-card">
+      <div class="creator-avatar">✦</div>
+      <h3>Digital Artists</h3>
+      <p>Inspire through creativity.</p>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- POSTS -->
+<section class="section" id="posts">
+
+  <div class="section-heading">
+    <span>COMMUNITY POSTS</span>
+    <h2>Latest <span>Inspiration</span></h2>
+    <p>Explore and share your creative moments.</p>
+  </div>
+
+  <div class="posts-toolbar">
+    <input type="search" id="searchPosts"
+      placeholder="Search posts and creators...">
+
+    <button class="primary-btn" id="showPostForm">
+      + Create Post
+    </button>
+  </div>
+
+  <div class="post-form" id="postForm">
+
+    <h3>Create Your Post ♡</h3>
+
+    <form id="createPostForm">
+
+      <input type="text" id="postTitle"
+        placeholder="Post title" required>
+
+      <textarea id="postDescription"
+        placeholder="Write something creative..."
+        required></textarea>
+
+      <input type="text" id="postCategory"
+        placeholder="Category (Fashion, Art, Ideas...)">
+
+      <input type="file" id="postImage"
+        accept="image/*">
+
+      <button type="submit" class="primary-btn">
+        Publish Post ↗
+      </button>
+
+    </form>
+
+  </div>
+
+  <div class="posts-grid" id="postsContainer">
+
+    <div class="empty-posts">
+      <span>✧</span>
+      <h3>Your inspiration starts here.</h3>
+      <p>Be the first to share something creative!</p>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- DASHBOARD -->
+<section class="section dashboard-section" id="dashboard">
+
+  <div class="section-heading">
+    <span>YOUR CREATIVE SPACE</span>
+    <h2>Creator <span>Dashboard</span></h2>
+    <p>Manage your profile and explore your journey.</p>
+  </div>
+
+  <div class="dashboard-grid">
+
+    <div class="dashboard-card">
+      <span>PROFILE</span>
+      <h3>My Account</h3>
+      <p>View and manage your creator profile.</p>
+      <button id="profileButton">My Profile ↗</button>
+    </div>
+
+    <div class="dashboard-card">
+      <span>CONTENT</span>
+      <h3>My Posts</h3>
+      <p>Manage your creative publications.</p>
+      <a href="#posts">View Posts ↗</a>
+    </div>
+
+    <div class="dashboard-card">
+      <span>ANALYTICS</span>
+      <h3>My Activity</h3>
+      <p>Track your content and community activity.</p>
+      <button id="activityButton">View Activity ↗</button>
+    </div>
+
+    <div class="dashboard-card">
+      <span>CREATOR EARNINGS</span>
+      <h3>Earning Center</h3>
+      <p>Explore future creator earning opportunities.</p>
+      <button id="earningButton">Explore Earnings ↗</button>
+    </div>
+
+  </div>
+
+  <div class="earning-panel" id="earningPanel">
+    <h3>Creator Earning Center ✦</h3>
+    <p>
+      Discover potential creator opportunities,
+      collaborations and future monetization features.
+    </p>
+    <p class="earning-note">
+      Earnings are not guaranteed. Monetization requires
+      eligibility and an approved payment system.
+    </p>
+  </div>
+
+</section>
+
+
+<!-- QR & SHARE -->
+<section class="section qr-section" id="share">
+
+  <div class="section-heading">
+    <span>SHARE YOUR WORLD</span>
+    <h2>Your Personal <span>Share Link</span></h2>
+    <p>Share Dreamy Picks with your friends and community.</p>
+  </div>
+
+  <div class="qr-card">
+
+    <div id="qrcode">
+      <span>✧</span>
+      <p>QR Code will appear here</p>
+    </div>
+
+    <div class="share-content">
+      <h3>Share Dreamy Picks ♡</h3>
+      <p>Invite people to discover your creative world.</p>
+
+      <input type="text" id="shareLink"
+        value="Website link will appear after publishing"
+        readonly>
+
+      <button class="primary-btn" id="copyLink">
+        Copy Website Link
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ABOUT -->
+<section class="section about-section" id="about">
+
+  <div class="section-heading">
+    <span>OUR STORY</span>
+    <h2>About <span>Dreamy Picks</span></h2>
+  </div>
+
+  <div class="about-content">
+
+    <h3>Where Creativity Meets Opportunity.</h3>
+
+    <p>
+      Dreamy Picks is a creative community designed
+      for people who love inspiration, digital content,
+      fashion, ideas and connecting with creators.
+    </p>
+
+    <p>
+      Our vision is to create a welcoming platform
+      where creators can express themselves,
+      discover opportunities and grow together.
+    </p>
+
+  </div>
+
+</section>
+
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+
+  <h2>Stay Inspired ♡</h2>
+
+  <p>Be part of our creative community.</p>
+
+  <form id="newsletterForm">
+    <input type="email" id="newsletterEmail"
+      placeholder="Enter your email" required>
+
+    <button type="submit">Join Us ↗</button>
+  </form>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+  <a href="#home" class="logo">
+    Dreamy<span>Picks.</span>
+  </a>
+
+  <p>Discover. Create. Inspire.</p>
+
+  <div class="footer-links">
+    <a href="#home">Home</a>
+    <a href="#discover">Discover</a>
+    <a href="#creators">Creators</a>
+    <a href="#about">About</a>
+    <a href="#share">Share</a>
+  </div>
+
+  <p class="copyright">
+    © 2026 Dreamy Picks. All rights reserved.
+  </p>
+
+</footer>
+
+
+<!-- LOGIN MODAL -->
+<div class="modal" id="loginModal">
+
+  <div class="modal-content">
+
+    <button class="close-modal" data-close="loginModal">×</button>
+
+    <h2>Welcome Back ♡</h2>
+    <p>Log in to your account.</p>
+
+    <form id="loginForm">
+
+      <input type="email" id="loginEmail"
+        placeholder="Email address" required>
+
+      <input type="password" id="loginPassword"
+        placeholder="Password" required>
+
+      <button type="submit" class="primary-btn">
+        Log In ↗
+      </button>
+
+    </form>
+
+    <p class="switch-modal">
+      New here?
+      <button id="switchToSignup">Create Account</button>
+    </p>
+
+  </div>
+
+</div>
+
+
+<!-- SIGNUP MODAL -->
+<div class="modal" id="signupModal">
+
+  <div class="modal-content">
+
+    <button class="close-modal" data-close="signupModal">×</button>
+
+    <h2>Join Dreamy Picks ✦</h2>
+    <p>Create your creator account.</p>
+
+    <form id="signupForm">
+
+      <input type="text" id="signupName"
+        placeholder="Your full name" required>
+
+      <input type="email" id="signupEmail"
+        placeholder="Email address" required>
+
+      <input type="password" id="signupPassword"
+        placeholder="Create password" minlength="8" required>
+
+      <button type="submit" class="primary-btn">
+        Create Account ↗
+      </button>
+
+    </form>
+
+    <p class="switch-modal">
+      Already a member?
+      <button id="switchToLogin">Log In</button>
+    </p>
+
+  </div>
+
+</div>
+
+
+<!-- PROFILE MODAL -->
+<div class="modal" id="profileModal">
+
+  <div class="modal-content">
+
+    <button class="close-modal" data-close="profileModal">×</button>
+
+    <h2>My Profile ♡</h2>
+
+    <div id="profileDetails">
+      <p>Please log in to view your profile.</p>
+    </div>
+
+    <button id="logoutButton" class="outline-btn">
+      Log Out
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- NOTIFICATION -->
+<div id="notification" class="notification"></div>
+
+
+<!-- SCRIPTS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
+
