@@ -329,7 +329,25 @@ $("createPostForm")?.addEventListener("submit", async (event) => {
     notify("Post could not be published.");
   }
 });
+// MY POSTS FILTER
+let showingMyPosts = false;
 
+$("myPostsButton")?.addEventListener("click", () => {
+  if (!currentUser) {
+    notify("Please log in first.");
+    openModal("loginModal");
+    return;
+  }
+
+  showingMyPosts = !showingMyPosts;
+
+  $("myPostsButton").textContent = showingMyPosts
+    ? "View All Posts ↗"
+    : "View My Posts ↗";
+
+  renderPosts($("searchPosts")?.value || "");
+  $("posts").scrollIntoView({ behavior: "smooth" });
+});
   // SEARCH POSTS
   $("searchPosts")?.addEventListener("input", event => {
     renderPosts(event.target.value);
