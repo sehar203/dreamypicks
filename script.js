@@ -72,86 +72,85 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // DEMO PROFILE
-  // Real authentication will be connected through Supabase.
+  // FIREBASE AUTHENTICATION
 
-  let currentUser = null;
+let currentUser = null;
+
+function updateUserInterface() {
+  const loginButton = $("loginOpen");
+  const signupButton = $("signupOpen");
+
+  if (currentUser) {
+    if (loginButton) loginButton.textContent = "My Account";
+    if (signupButton) signupButton.textContent = "Logged In";
+  } else {
+    if (loginButton) loginButton.textContent = "Log in";
+    if (signupButton) signupButton.textContent = "Join Us ↗";
+  }
+}
+
+// CHECK LOGIN STATUS
+onAuthStateChanged(auth, (user) => {
+  currentUser = user
+    ? {
+        uid: user.uid,
+        name: user.displayName || user.email.split("@")[0],
+        email: user.email
+      }
+    : null;
+
+  updateUserInterface();
+});
+
+// SIGNUP
+$("signupForm")?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const name = $("signupName").value.trim();
+  const email = $("signupEmail").value.trim();
+  const password = $("signupPassword").value;
+
+  if (!name || !email || password.length < 8) {
+    notify("Password must be at least 8 characters.");
+    return;
+  }
 
   try {
-    currentUser = JSON.parse(
-      sessionStorage.getItem("dreamyDemoUser")
-    );
-  } catch {
-    currentUser = null;
-  }
-
-  function updateUserInterface() {
-    const loginButton = $("loginOpen");
-    const signupButton = $("signupOpen");
-
-    if (currentUser) {
-      if (loginButton) loginButton.textContent = "My Account";
-      if (signupButton) signupButton.textContent = "Logged In";
-    } else {
-      if (loginButton) loginButton.textContent = "Log in";
-      if (signupButton) signupButton.textContent = "Join Us ↗";
-    }
-  }
-
-  function setUser(name, email) {
-    currentUser = { name, email };
-
-    sessionStorage.setItem(
-      "dreamyDemoUser",
-      JSON.stringify(currentUser)
+    const result = await createUserWithEmailAndPassword(
+      auth, email, password
     );
 
-    updateUserInterface();
-  }
-
-  // SIGNUP
-  $("signupForm")?.addEventListener("submit", event => {
-    event.preventDefault();
-
-    const name = $("signupName").value.trim();
-    const email = $("signupEmail").value.trim();
-    const password = $("signupPassword").value;
-
-    if (!name || !email || password.length < 8) {
-      notify("Please complete all fields correctly.");
-      return;
-    }
-
-    setUser(name, email);
+    await updateProfile(result.user, {
+      displayName: name
+    });
 
     closeModal("signupModal");
     $("signupForm").reset();
+    notify("Account created successfully!");
 
-    notify("Demo profile created successfully!");
-  });
+  } catch (error) {
+    notify(error.message);
+  }
+});
 
-  // LOGIN
-  $("loginForm")?.addEventListener("submit", event => {
-    event.preventDefault();
+// LOGIN
+$("loginForm")?.addEventListener("submit", async (event) => {
+  event.preventDefault();
 
-    const email = $("loginEmail").value.trim();
-    const password = $("loginPassword").value;
+  const email = $("loginEmail").value.trim();
+  const password = $("loginPassword").value;
 
-    if (!email || !password) {
-      notify("Please enter your login details.");
-      return;
-    }
-
-    // Preview-only login. Not secure authentication.
-    const name = email.split("@")[0];
-
-    setUser(name, email);
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
 
     closeModal("loginModal");
     $("loginForm").reset();
+    notify("Login successful!");
 
-    notify("Demo login successful!");
-  });
+  } catch (error) {
+    notify(error.message);
+  }
+});
 
   // PROFILE
   $("profileButton")?.addEventListener("click", () => {
